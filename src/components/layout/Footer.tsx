@@ -19,7 +19,9 @@ const PRODUCTO = [
 const EMPRESA_LINKS = [
   { href: "/contacto", label: "Contacto" },
   { href: "/#faq", label: "Preguntas frecuentes" },
-  { href: "/legal/terminos", label: "Términos y condiciones" },
+  { href: "/legal/contrato", label: "Contrato en una página" },
+  { href: "/legal/terminos", label: "Términos de suscripción" },
+  { href: "/legal/encargo-de-datos", label: "Encargo de datos" },
   { href: "/legal/privacidad", label: "Política de privacidad" },
 ];
 
