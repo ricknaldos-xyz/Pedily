@@ -1,6 +1,8 @@
 // PENDIENTE DE REVISIÓN LEGAL (plan Pedily, L-08): RUC y domicilio del
 // operador, correos de contacto, plazos de conservación y anexo de encargo de
 // datos esperan los datos del dueño y la revisión de un abogado.
+// PENDIENTE DE REVISIÓN LEGAL (M8-04, 2-dic-2026): el párrafo de la cookie de
+// medición de la sección 9 lo revisa la pista 7 dentro de MX-058.
 import { PaginaLegal } from "@/components/pagina/PaginaLegal";
 import { CONTACT_EMAIL, EMPRESA } from "@/lib/site";
 
@@ -197,12 +199,16 @@ export default function PrivacidadPage() {
             Para ejercer estos derechos, escríbenos a través de <Contacto />.
           </p>
 
-          <h2>9. Cookies</h2>
+          <h2 id="cookies">9. Cookies</h2>
           <p>Usamos cookies para:</p>
           <ul>
             <li>Mantener tu sesión iniciada.</li>
             <li>Recordar tus preferencias.</li>
           </ul>
+          <p>
+            Si lo aceptas, usamos una cookie de medición de Google Analytics
+            para contar visitas; puedes negarte sin perder ninguna función.
+          </p>
           <p>
             Puedes desactivar las cookies en tu navegador, pero algunas
             funciones podrían no funcionar bien.

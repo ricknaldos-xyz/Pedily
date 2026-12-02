@@ -4,6 +4,8 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { LayoutWrapper } from "@/components/layout/LayoutWrapper";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
+import { Medicion } from "@/components/layout/Medicion";
+import { AvisoMedicion } from "@/components/layout/AvisoMedicion";
 import {
   OrganizationJsonLd,
   WebsiteJsonLd,
@@ -114,8 +116,10 @@ export default function RootLayout({
       </head>
       <body className={`${bricolage.variable} ${figtree.variable} ${jetbrains.variable} font-sans antialiased`}>
         <Header />
+        <AvisoMedicion />
         <LayoutWrapper>{children}</LayoutWrapper>
         <WhatsAppButton />
+        <Medicion />
       </body>
     </html>
   );
