@@ -93,3 +93,7 @@ clientes reales
 probad[oa]s? (con|por|en) (clientes|restaurantes)
 miles de
 descarga (la|nuestra) app
+
+# M9-02 (DF-04, 2-dic-2026) · ya no hay cobro de alta ni permanencia: que no
+# vuelva el «alta gratis si te quedas N meses».
+alta gratis si te quedas
