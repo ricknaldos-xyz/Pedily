@@ -69,7 +69,7 @@ export default function PreciosPage() {
               Meta te lo decimos aquí mismo, con su fuente.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Boton href="/contacto" tam="lg" flecha>
+              <Boton href="/contacto" tam="lg" flecha evento="clic_cta" lugar="precios">
                 Crear mi tienda
               </Boton>
               <Boton href="#comparativa" variante="borde" tam="lg">

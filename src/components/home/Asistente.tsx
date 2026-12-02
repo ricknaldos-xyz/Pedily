@@ -63,6 +63,9 @@ export function Asistente() {
                 href={bot}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-evento="abrir_demo"
+                data-demo="bot"
+                data-lugar="asistente"
                 className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border-2 border-white bg-aji-500 px-6 font-semibold text-tinta"
               >
                 <WhatsAppGlyph className="h-5 w-5" /> Probar el asistente

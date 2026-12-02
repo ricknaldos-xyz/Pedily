@@ -52,7 +52,7 @@ export function AbreTuTienda() {
             impresora en remoto.
           </p>
           <div className="mt-6">
-            <Boton href="/contacto" tam="lg" flecha>
+            <Boton href="/contacto" tam="lg" flecha evento="clic_cta" lugar="abre-tu-tienda">
               Crear mi tienda
             </Boton>
           </div>

@@ -20,6 +20,12 @@ import {
   type ResultadoEnvio,
 } from "@/lib/solicitud";
 import { MESES_PAGADOS_ANUAL, PLANES, precioAnual, soles } from "@/lib/planes";
+import { registrar, registrarUnaVez } from "@/lib/medicion";
+
+/** M8-04: un evento por campo con error (solo el nombre del campo, nunca su valor). */
+function medirErrores(errs: ErroresSolicitud) {
+  for (const campo of ORDEN_CAMPOS) if (errs[campo]) registrar("formulario_error", { campo });
+}
 
 interface Props {
   waHref: string | null;
@@ -98,6 +104,7 @@ export function FormularioSolicitud({ waHref }: Props) {
 
     const validacion = validarSolicitud(entrada);
     if (!validacion.ok) {
+      medirErrores(validacion.errores);
       setErrores(validacion.errores);
       enfocarPrimerError(validacion.errores);
       return;
@@ -114,18 +121,22 @@ export function FormularioSolicitud({ waHref }: Props) {
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
         if (body.campos) {
+          medirErrores(body.campos);
           setErrores(body.campos);
           enfocarPrimerError(body.campos);
         }
         throw new Error(body.error || "No se pudo enviar el mensaje.");
       }
+      const resultado = (body.resultado as ResultadoEnvio) || "demo";
+      registrar("formulario_enviado", { modo, resultado });
       setExito({
-        resultado: (body.resultado as ResultadoEnvio) || "demo",
+        resultado,
         nombre: validacion.datos.nombre,
         email: validacion.datos.email,
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
+      registrar("formulario_enviado", { modo, resultado: "error" });
       setErrorGeneral(
         err instanceof Error ? err.message : "No se pudo enviar el mensaje."
       );
@@ -157,6 +168,7 @@ export function FormularioSolicitud({ waHref }: Props) {
     <form
       ref={formRef}
       onSubmit={handleSubmit}
+      onFocusCapture={() => registrarUnaVez("formulario_inicio")}
       noValidate
       className="rounded-3xl border-2 border-tinta bg-white p-5 shadow-[0_8px_0_0_#24102e] sm:p-8"
     >

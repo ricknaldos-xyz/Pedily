@@ -38,7 +38,7 @@ export type DatosMedicion = Record<string, string>;
 export const CLAVES_PROHIBIDAS = ["nombre", "email", "whatsapp", "mensaje", "telefono", "correo"] as const;
 
 /** Un valor es un identificador corto, nunca texto libre. */
-const VALOR_RE = /^[a-z0-9_-]{1,40}$/;
+const VALOR_RE = /^[A-Za-z0-9_-]{1,40}$/;
 
 export function esEvento(evento: string): evento is EventoMedicion {
   return Object.prototype.hasOwnProperty.call(EVENTOS, evento);

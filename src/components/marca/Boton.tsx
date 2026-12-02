@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { clsx } from "clsx";
 import { ArrowRight, ExternalLink } from "lucide-react";
+import type { EventoMedicion } from "@/lib/medicion";
 
 type Variante = "aji" | "tinta" | "borde" | "borde-claro" | "texto";
 
@@ -23,6 +24,14 @@ interface Props {
   /** Enlace a otro sitio (abre en pestaña nueva con icono). */
   externo?: boolean;
   ancho?: boolean;
+  /**
+   * Medición (M8-04): se pintan como `data-evento`, `data-lugar`, `data-plan`
+   * y `data-demo`; `components/layout/Medicion.tsx` los lee al hacer clic.
+   */
+  evento?: EventoMedicion;
+  lugar?: string;
+  plan?: string;
+  demo?: string;
 }
 
 /** Botón-enlace de la marca. Todo CTA de la landing es un enlace real. */
@@ -35,7 +44,14 @@ export function Boton({
   flecha = false,
   externo = false,
   ancho = false,
+  evento,
+  lugar,
+  plan,
+  demo,
 }: Props) {
+  const medicion = evento
+    ? { "data-evento": evento, "data-lugar": lugar, "data-plan": plan, "data-demo": demo }
+    : {};
   const clases = clsx(
     "group inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-150",
     tam === "lg" ? "min-h-[3.25rem] px-6 text-base sm:px-7" : "min-h-11 px-5 text-[0.95rem]",
@@ -53,13 +69,13 @@ export function Boton({
   );
   if (externo || href.startsWith("http")) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={clases}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={clases} {...medicion}>
         {contenido}
       </a>
     );
   }
   return (
-    <Link href={href} className={clases}>
+    <Link href={href} className={clases} {...medicion}>
       {contenido}
     </Link>
   );

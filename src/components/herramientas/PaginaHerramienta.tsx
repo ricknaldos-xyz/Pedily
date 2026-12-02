@@ -118,7 +118,7 @@ export function PaginaHerramienta({
               SUNAT, con el dinero directo a tu cuenta. Desde {soles(PLANES[0].precioMensual)} al mes con IGV.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Boton href="/contacto" tam="lg" flecha>
+              <Boton href="/contacto" tam="lg" flecha evento="clic_cta" lugar="herramientas">
                 Crear mi tienda
               </Boton>
               <Boton href="/precios" variante="borde-claro" tam="lg">

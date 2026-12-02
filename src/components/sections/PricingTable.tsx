@@ -131,6 +131,9 @@ export function PricingTable({ sinTitulo = false, soloPlanes = false, resumenMov
                 </ul>
                 <a
                   href={enlaceSolicitud(plan.id, anual)}
+                  data-evento="clic_cta"
+                  data-lugar="tabla-precios"
+                  data-plan={plan.id}
                   className={clsx(
                     "mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 px-5 text-[0.95rem] font-semibold transition-all",
                     plan.destacado

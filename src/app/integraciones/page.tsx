@@ -194,7 +194,7 @@ export default function IntegracionesPage() {
               qué plan viene.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Boton href="/contacto" tam="lg" flecha>
+              <Boton href="/contacto" tam="lg" flecha evento="clic_cta" lugar="integraciones">
                 Crear mi tienda
               </Boton>
               <Boton href="#por-plan" variante="borde" tam="lg">

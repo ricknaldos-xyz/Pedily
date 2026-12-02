@@ -104,10 +104,10 @@ function Acciones() {
   return (
     <>
       <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-7">
-        <Boton href="/contacto" tam="lg" flecha ancho>
+        <Boton href="/contacto" tam="lg" flecha ancho evento="clic_cta" lugar="portada">
           Crear mi tienda
         </Boton>
-        <Boton href="/demo" variante="borde" tam="lg" ancho>
+        <Boton href="/demo" variante="borde" tam="lg" ancho evento="abrir_demo" lugar="portada">
           Ver la demo
         </Boton>
       </div>

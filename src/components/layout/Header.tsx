@@ -146,6 +146,8 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link
             href="/contacto"
+            data-evento="clic_cta"
+            data-lugar="cabecera"
             className="hidden min-h-11 items-center gap-2 rounded-xl border-2 border-tinta bg-aji-500 px-5 text-[0.95rem] font-semibold text-tinta shadow-[0_3px_0_0_#24102e] transition-transform hover:-translate-y-0.5 sm:inline-flex"
           >
             Crear mi tienda
@@ -215,7 +217,7 @@ export function Header() {
                 <UtensilsCrossed aria-hidden className="h-5 w-5" /> Para {p.nombre.toLowerCase()}
               </Link>
             ))}
-            <Link href="/demo" className="flex items-center gap-2 rounded-xl border border-tinta/10 bg-white p-3 text-sm font-semibold text-tinta hover:border-tinta/30">
+            <Link href="/demo" data-evento="abrir_demo" data-lugar="cabecera-menu" className="flex items-center gap-2 rounded-xl border border-tinta/10 bg-white p-3 text-sm font-semibold text-tinta hover:border-tinta/30">
               <PlayCircle aria-hidden className="h-5 w-5 text-chicha-600" /> Prueba las demos
             </Link>
           </div>
@@ -292,11 +294,13 @@ export function Header() {
           </ul>
         </nav>
         <div className="grid grid-cols-2 gap-2 border-t border-tinta/10 bg-papel px-4 py-3">
-          <Link href="/demo" className="flex min-h-12 items-center justify-center rounded-xl border-2 border-tinta/15 bg-white font-semibold text-tinta">
+          <Link href="/demo" data-evento="abrir_demo" data-lugar="menu-movil" className="flex min-h-12 items-center justify-center rounded-xl border-2 border-tinta/15 bg-white font-semibold text-tinta">
             Ver la demo
           </Link>
           <Link
             href="/contacto"
+            data-evento="clic_cta"
+            data-lugar="menu-movil"
             className="flex min-h-12 items-center justify-center rounded-xl border-2 border-tinta bg-aji-500 font-semibold text-tinta"
           >
             Crear mi tienda

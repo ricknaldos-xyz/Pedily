@@ -7,6 +7,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { ORDEN_CAMPOS } from "@/lib/solicitud";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   EVENTOS,
@@ -132,4 +134,27 @@ test("la respuesta del aviso se recuerda y el almacenamiento bloqueado no da err
   assert.equal(leerConsentimiento(bloqueado), null);
   assert.equal(guardarConsentimiento(bloqueado, "aceptado"), false);
   assert.equal(leerConsentimiento(null), null);
+});
+
+test("cada campo del formulario y cada resultado del envío son valores válidos", () => {
+  for (const campo of ORDEN_CAMPOS) assert.ok(validarEvento("formulario_error", { campo }), campo);
+  for (const modo of ["tienda", "demo"])
+    for (const resultado of ["tienda", "tienda-por-correo", "demo", "error"])
+      assert.ok(validarEvento("formulario_enviado", { modo, resultado }), `${modo}/${resultado}`);
+});
+
+test("todo evento escrito en los componentes está en la lista cerrada", () => {
+  const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../src");
+  const archivos = (dir: string): string[] =>
+    readdirSync(dir).flatMap((n) => {
+      const p = path.join(dir, n);
+      return statSync(p).isDirectory() ? archivos(p) : [p];
+    });
+  const usados = new Set<string>();
+  for (const a of archivos(SRC).filter((x) => x.endsWith(".tsx"))) {
+    for (const m of readFileSync(a, "utf8").matchAll(/(?:data-evento|\bevento)="([^"]+)"/g)) usados.add(m[1]);
+    for (const m of readFileSync(a, "utf8").matchAll(/registrar(?:UnaVez)?\("([^"]+)"/g)) usados.add(m[1]);
+  }
+  assert.ok(usados.size >= 6, `solo ${usados.size} eventos usados`);
+  for (const e of usados) assert.ok(e in EVENTOS, `evento desconocido: ${e}`);
 });

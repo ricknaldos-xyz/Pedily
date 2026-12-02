@@ -55,10 +55,10 @@ export default function Panel() {
             solo panel, con roles para tu equipo.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Boton href="/contacto" tam="lg" flecha>
+            <Boton href="/contacto" tam="lg" flecha evento="clic_cta" lugar="panel">
               Crear mi tienda
             </Boton>
-            <Boton href="/demo" variante="borde-claro" tam="lg">
+            <Boton href="/demo" variante="borde-claro" tam="lg" evento="abrir_demo" lugar="panel">
               Ver la demo
             </Boton>
           </div>

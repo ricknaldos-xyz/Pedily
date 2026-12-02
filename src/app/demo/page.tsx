@@ -61,10 +61,10 @@ export default function Demo() {
                 <Captura clave="tienda-carta" sizes="240px" prioridad />
               </MarcoCelular>
             </div>
-            <Boton href={DEMO.tiendaUrl} externo variante="aji" ancho>
+            <Boton href={DEMO.tiendaUrl} externo variante="aji" ancho evento="abrir_demo" demo="tienda" lugar="demo">
               Abrir la tienda
             </Boton>
-            <a href={DEMO.tiendaCartaUrl} target="_blank" rel="noopener noreferrer" className="mt-3 text-center text-sm font-semibold text-chicha-700 underline underline-offset-2">
+            <a href={DEMO.tiendaCartaUrl} target="_blank" rel="noopener noreferrer" data-evento="abrir_demo" data-demo="tienda" data-lugar="demo-carta" className="mt-3 text-center text-sm font-semibold text-chicha-700 underline underline-offset-2">
               Ir directo a la carta
             </a>
           </article>
@@ -81,10 +81,10 @@ export default function Demo() {
                 <Captura clave="kiosko-carta" sizes="280px" />
               </MarcoKiosko>
             </div>
-            <Boton href={DEMO.kioskoUrl} externo variante="aji" ancho>
+            <Boton href={DEMO.kioskoUrl} externo variante="aji" ancho evento="abrir_demo" demo="kiosko" lugar="demo">
               Abrir el kiosko
             </Boton>
-            <a href={DEMO.kioskoCartaUrl} target="_blank" rel="noopener noreferrer" className="mt-3 text-center text-sm font-semibold text-chicha-700 underline underline-offset-2">
+            <a href={DEMO.kioskoCartaUrl} target="_blank" rel="noopener noreferrer" data-evento="abrir_demo" data-demo="kiosko" data-lugar="demo-carta" className="mt-3 text-center text-sm font-semibold text-chicha-700 underline underline-offset-2">
               Ir directo a la carta del kiosko
             </a>
           </article>
@@ -104,7 +104,7 @@ export default function Demo() {
                 Pedidos en vivo → reportes → finanzas
               </figcaption>
             </figure>
-            <Boton href="#recorrido" variante="aji" ancho flecha>
+            <Boton href="#recorrido" variante="aji" ancho flecha evento="abrir_demo" demo="panel" lugar="demo">
               Tocar el panel
             </Boton>
             <a href="/panel" className="mt-3 text-center text-sm font-semibold text-aji-400 underline underline-offset-2">
@@ -119,6 +119,9 @@ export default function Demo() {
               href={bot}
               target="_blank"
               rel="noopener noreferrer"
+              data-evento="abrir_demo"
+              data-demo="bot"
+              data-lugar="demo"
               className="flex flex-col items-start justify-between gap-4 rounded-3xl bg-[#075e54] p-6 text-white sm:flex-row sm:items-center"
             >
               <span className="flex items-center gap-4">

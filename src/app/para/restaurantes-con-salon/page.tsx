@@ -149,7 +149,7 @@ export default function RestaurantesConSalon() {
               panel donde ya ves tus pedidos de web y WhatsApp. Sin comisión por pedido.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Boton href="/contacto" tam="lg" flecha>
+              <Boton href="/contacto" tam="lg" flecha evento="clic_cta" lugar="para-salon">
                 Crear mi tienda
               </Boton>
               <Boton href="#precios-salon" variante="borde" tam="lg">

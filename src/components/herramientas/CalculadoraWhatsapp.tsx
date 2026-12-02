@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { registrarUnaVez } from "@/lib/medicion";
 import { CampoNumero, Resultado, Tarjeta } from "./campos";
 import { soles } from "@/lib/planes";
 import { META } from "@/lib/herramientas";
@@ -45,6 +46,7 @@ export function CalculadoraWhatsapp() {
   const r = calcularMeta({ conversaciones, respuestas, pedidos, avisos, marketing });
 
   return (
+    <div className="contents" onChangeCapture={() => registrarUnaVez("usar_calculadora", { herramienta: "costo-mensajes-whatsapp" })}>
     <Tarjeta>
       <div className="grid gap-4 sm:grid-cols-2">
         <CampoNumero
@@ -124,5 +126,6 @@ export function CalculadoraWhatsapp() {
         Business (la API); la app WhatsApp Business no cobra por mensaje.
       </p>
     </Tarjeta>
+    </div>
   );
 }
