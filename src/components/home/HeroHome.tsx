@@ -5,12 +5,11 @@ import { MarcoCelular, MarcoPortatil } from "@/components/marca/Marcos";
 import { Clip } from "@/components/marca/Clip";
 import { ChatWhatsApp, TicketBoleta, TicketComanda } from "@/components/producto/Escenas";
 import { TarjetaAlarma } from "@/components/producto/TarjetaAlarma";
-import { MESES_PERMANENCIA_ALTA_GRATIS } from "@/lib/planes";
 
 const GARANTIAS = [
   "0 % de comisión al restaurante y al comensal",
   "El dinero va directo a tu cuenta",
-  `Alta gratis si te quedas ${MESES_PERMANENCIA_ALTA_GRATIS} meses`,
+  "Sin cobro de alta",
 ];
 
 /**

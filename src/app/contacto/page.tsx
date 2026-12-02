@@ -4,7 +4,7 @@ import { Check, Mail, MapPin } from "lucide-react";
 import { Sello } from "@/components/marca/Sello";
 import { WhatsAppGlyph } from "@/components/ui/WhatsAppGlyph";
 import { PaginaJsonLd } from "@/components/seo/JsonLd";
-import { MESES_PERMANENCIA_ALTA_GRATIS, PLANES, soles } from "@/lib/planes";
+import { PLANES, soles } from "@/lib/planes";
 import { CONTACT_EMAIL, CONTACT_LOCATION, DEMO, OG_IMAGEN, whatsappLink } from "@/lib/site";
 import { FormularioSolicitud } from "./FormularioSolicitud";
 
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 const GARANTIAS = [
-  `Alta gratis si te quedas ${MESES_PERMANENCIA_ALTA_GRATIS} meses`,
+  "Sin cobro de alta",
   "0 % de comisión al restaurante y al comensal",
   "Cobras en tu propia cuenta",
   `Desde ${soles(PLANES[0].precioMensual)} al mes con IGV`,

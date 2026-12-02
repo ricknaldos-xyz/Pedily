@@ -9,7 +9,7 @@ import { FAQS, type Pregunta } from "@/lib/faq";
 export function FAQ({
   preguntas = FAQS,
   titulo = "Lo que todos preguntan antes de empezar",
-  bajada = "Precio, permanencia, dinero y lo que pagas aparte, sin letra chica.",
+  bajada = "Precio, alta y baja, dinero y lo que pagas aparte, sin letra chica.",
   id = "faq",
 }: {
   preguntas?: Pregunta[];

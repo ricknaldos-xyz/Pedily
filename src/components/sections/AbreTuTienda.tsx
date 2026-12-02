@@ -2,9 +2,6 @@ import { Encabezado } from "@/components/ui/Encabezado";
 import { Boton } from "@/components/marca/Boton";
 import { Captura } from "@/components/marca/Captura";
 import { MarcoNavegador } from "@/components/marca/Marcos";
-import { PLANES, soles } from "@/lib/planes";
-
-const [TIENDA, , COMPLETO] = PLANES;
 
 const PASOS = [
   {
@@ -51,8 +48,8 @@ export function AbreTuTienda() {
             ))}
           </ol>
           <p className="mt-8 rounded-xl border border-dashed border-tinta/25 bg-papel p-4 text-sm leading-relaxed text-sand-700">
-            <strong className="text-tinta">Alta:</strong> {soles(TIENDA.alta)} en Tienda y Tienda + WhatsApp, {soles(COMPLETO.alta)} en
-            Completo (incluye dejar listos el kiosko y la impresora en remoto). Gratis si te quedas 6 meses.
+            <strong className="text-tinta">Alta:</strong> sin cobro en ningún plan. En Completo te dejamos listos el kiosko y la
+            impresora en remoto.
           </p>
           <div className="mt-6">
             <Boton href="/contacto" tam="lg" flecha>

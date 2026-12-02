@@ -82,7 +82,7 @@ export function SoftwareApplicationJsonLd() {
           name: plan.nombre,
           price: plan.precioMensual,
           priceCurrency: "PEN",
-          description: `${plan.paraQuien} Precio al mes con IGV incluido. Alta S/ ${plan.alta}, gratis con 6 meses de permanencia.`,
+          description: `${plan.paraQuien} Precio al mes con IGV incluido. Sin cobro de alta.`,
         })),
         featureList: [
           "Tienda web con pedido y pago online",

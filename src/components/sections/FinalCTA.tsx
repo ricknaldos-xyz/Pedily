@@ -2,18 +2,17 @@ import { Check } from "lucide-react";
 import { Boton } from "@/components/marca/Boton";
 import { WhatsAppGlyph } from "@/components/ui/WhatsAppGlyph";
 import { demoBotLink } from "@/lib/site";
-import { MESES_PERMANENCIA_ALTA_GRATIS } from "@/lib/planes";
 
 const GARANTIAS = [
   "0 % de comisión",
   "Cobras en tu cuenta",
-  `Alta gratis con ${MESES_PERMANENCIA_ALTA_GRATIS} meses`,
+  "Sin cobro de alta",
   "Empresa peruana",
 ];
 
 export function FinalCTA({
   titulo = "Tu próximo pedido puede llegar sin comisión",
-  bajada = "Crea tu tienda hoy. El alta es gratis si te quedas 6 meses y te acompañamos en cada paso.",
+  bajada = "Crea tu tienda hoy. No hay cobro de alta y te acompañamos en cada paso.",
   secundario,
 }: {
   titulo?: string;

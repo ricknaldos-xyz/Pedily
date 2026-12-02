@@ -1,15 +1,9 @@
 // PENDIENTE DE REVISIÓN LEGAL (plan Pedily, L-08): RUC y domicilio del
-// operador, correos de contacto, permanencia y tope de responsabilidad esperan
-// los datos del dueño y la revisión de un abogado.
+// operador, correos de contacto, alta y baja (apartado 4, cambiado por M9-02
+// según DF-04 y DF-10 del 2-dic-2026) y tope de responsabilidad esperan los
+// datos del dueño y la revisión de un abogado.
 import { PaginaLegal } from "@/components/pagina/PaginaLegal";
 import { CONTACT_EMAIL, EMPRESA } from "@/lib/site";
-import {
-  altaProporcional,
-  EJEMPLO_ALTA,
-  MESES_PERMANENCIA_ALTA_GRATIS,
-  PLANES,
-  soles,
-} from "@/lib/planes";
 import { FUNDADORES } from "@/lib/site";
 
 export const metadata = {
@@ -27,7 +21,7 @@ function Contacto() {
 
 export default function TerminosPage() {
   return (
-    <PaginaLegal titulo="Términos y condiciones" actualizado="Última actualización: 15 de noviembre de 2026" ruta="/legal/terminos">
+    <PaginaLegal titulo="Términos y condiciones" actualizado="Última actualización: 2 de diciembre de 2026" ruta="/legal/terminos">
           <p>
             Bienvenido a Pedily. Al contratar y usar Pedily aceptas estos
             términos. Léelos con calma: están escritos para que se entiendan.
@@ -70,32 +64,16 @@ export default function TerminosPage() {
             <li>No hay reembolsos por meses no usados, salvo casos especiales.</li>
           </ul>
 
-          <h2>4. Alta y permanencia</h2>
+          <h2>4. Alta y baja</h2>
           <p>
-            El alta (la puesta en marcha de tu tienda) cuesta:{" "}
-            {PLANES.map((p, i) => (
-              <span key={p.id}>
-                {i > 0 && (i === PLANES.length - 1 ? " y " : ", ")}
-                {soles(p.alta)} en el plan {p.nombre}
-              </span>
-            ))}
-            . Es gratis si mantienes tu plan al menos{" "}
-            {MESES_PERMANENCIA_ALTA_GRATIS} meses. Si terminas el servicio
-            antes, pagas la parte del alta que corresponde a los meses que
-            faltan: alta × (meses que faltan ÷ {MESES_PERMANENCIA_ALTA_GRATIS}),
-            redondeado a sol entero. Por ejemplo, en el plan{" "}
-            {EJEMPLO_ALTA.plan}, si te vas tras {EJEMPLO_ALTA.mesesPagados}{" "}
-            meses pagas {soles(EJEMPLO_ALTA.alta)} ×{" "}
-            {MESES_PERMANENCIA_ALTA_GRATIS - EJEMPLO_ALTA.mesesPagados}/
-            {MESES_PERMANENCIA_ALTA_GRATIS} ={" "}
-            {soles(altaProporcional(EJEMPLO_ALTA.alta, EJEMPLO_ALTA.mesesPagados))}.
-            Para terminar el servicio, avísanos por escrito.
+            No hay cobro de alta ni permanencia: pagas mes a mes y te das de
+            baja cuando quieras desde «Mi plan»; la baja impide el siguiente
+            cobro y el mes ya pagado no se devuelve.
           </p>
           {FUNDADORES.activo && (
             <p>
               Los restaurantes del programa de fundadores (los primeros{" "}
-              {FUNDADORES.cupos}) tienen el alta gratis sin condición de
-              permanencia y su precio congelado{" "}
+              {FUNDADORES.cupos}) tienen su precio congelado{" "}
               {FUNDADORES.mesesPrecioCongelado} meses desde el alta.
             </p>
           )}

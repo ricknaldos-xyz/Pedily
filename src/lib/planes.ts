@@ -15,9 +15,9 @@
  *   restaurante enciende `PLIN_MANUAL` y sube su QR o número de cobro.
  * - Los cupos de conversaciones del asistente NO se publican en cifras hasta
  *   medirlos; el de Completo es 3 veces el de Tienda + WhatsApp.
- * - Alta: S/ 490 (Tienda y Tienda + WhatsApp) o S/ 790 (Completo), gratis si
- *   el restaurante se queda 6 meses; si se va antes paga
- *   alta × (6 − meses pagados) / 6, redondeado a sol entero.
+ * - Alta: sin cobro y sin mínimo de meses (DF-04, 1-dic-2026; M9-02). Antes
+ *   era S/ 490 o S/ 790, devuelta si se quedaba 6 meses; ya no se cobra.
+ *   El restaurante paga mes a mes y se da de baja desde «Mi plan».
  * - Varios locales en una cuenta no entra en ningún plan hasta construirlo.
  * - Añadido 16-nov (`D-decisiones-2026-11-15.md`): la carta digital por QR
  *   (solo ver la carta: la carta web `/menu` abierta con un QR) va en TODOS
@@ -39,7 +39,7 @@ export interface Plan {
   id: "tienda" | "whatsapp" | "completo";
   nombre: string;
   precioMensual: number;
-  /** Costo del alta (instalación) en soles; gratis con 6 meses de permanencia. */
+  /** Costo del alta (instalación) en soles: 0 en todos los planes (DF-04, M9-02). */
   alta: number;
   paraQuien: string;
   incluye: string[];
@@ -70,7 +70,7 @@ export const PLANES: Plan[] = [
     id: "tienda",
     nombre: "Tienda",
     precioMensual: 249,
-    alta: 490,
+    alta: 0,
     paraQuien: "Para empezar a vender por tu web sin comisión.",
     conBot: false,
     complementos: ["mesa"],
@@ -93,7 +93,7 @@ export const PLANES: Plan[] = [
     id: "whatsapp",
     nombre: "Tienda + WhatsApp",
     precioMensual: 499,
-    alta: 490,
+    alta: 0,
     paraQuien: "Para que WhatsApp tome pedidos solo, también en hora punta.",
     conBot: true,
     destacado: true,
@@ -113,7 +113,7 @@ export const PLANES: Plan[] = [
     id: "completo",
     nombre: "Completo",
     precioMensual: 999,
-    alta: 790,
+    alta: 0,
     paraQuien: "Para el local con salón, mucho movimiento y autoservicio.",
     conBot: true,
     incluye: [
@@ -130,28 +130,10 @@ export const PLANES: Plan[] = [
 
 /** Meses que se pagan al elegir el pago anual (2 meses gratis). */
 export const MESES_PAGADOS_ANUAL = 10;
-export const MESES_PERMANENCIA_ALTA_GRATIS = 6;
 
 export function precioAnual(plan: Plan): number {
   return plan.precioMensual * MESES_PAGADOS_ANUAL;
 }
-
-/**
- * Lo que paga del alta quien se va antes de 6 meses:
- * alta × (6 − meses pagados) / 6, redondeado a sol entero. Con 6 meses o más,
- * 0. Ej.: Tienda, se va tras 2 meses → 490 × 4/6 = S/ 327.
- */
-export function altaProporcional(alta: number, mesesPagados: number): number {
-  const faltan = Math.max(0, MESES_PERMANENCIA_ALTA_GRATIS - Math.max(0, mesesPagados));
-  return Math.round((alta * faltan) / MESES_PERMANENCIA_ALTA_GRATIS);
-}
-
-/** Ejemplo que se publica junto al alta (FAQ, precios y términos). */
-export const EJEMPLO_ALTA = {
-  plan: "Tienda",
-  alta: 490,
-  mesesPagados: 2,
-} as const;
 
 /**
  * «S/ 249», «S/ 2 490» o «S/ 12,50»: miles con espacio fino y decimales con

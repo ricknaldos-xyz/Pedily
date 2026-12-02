@@ -10,14 +10,14 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 import { ComparativaCanales } from "@/components/sections/ComparativaCanales";
 import { AbreTuTienda } from "@/components/sections/AbreTuTienda";
 import { Comparativa } from "@/components/precios/Comparativa";
-import { Alta, CostosAparte } from "@/components/precios/AltaYCostos";
+import { CostosAparte } from "@/components/precios/AltaYCostos";
 import { FAQPageJsonLd, PaginaJsonLd } from "@/components/seo/JsonLd";
 import { FAQS, PREGUNTA_CARTA_QR, PREGUNTA_DESCARGAR, PREGUNTA_MESA_PRECIO } from "@/lib/faq";
-import { MESES_PAGADOS_ANUAL, MESES_PERMANENCIA_ALTA_GRATIS, PLANES, soles } from "@/lib/planes";
+import { MESES_PAGADOS_ANUAL, PLANES, soles } from "@/lib/planes";
 
 const TITULO = "Precios de Pedily: desde S/ 249 al mes con IGV, 0 % de comisión";
 const DESCRIPCION =
-  "Planes de S/ 249, 499 y 999 al mes con IGV y 0 % de comisión, comparados función por función. Alta gratis si te quedas 6 meses, programa de fundadores y lo que pagas aparte a Culqi, Nubefact y Meta, con su fuente.";
+  "Planes de S/ 249, 499 y 999 al mes con IGV y 0 % de comisión, comparados función por función. Sin cobro de alta, programa de fundadores y lo que pagas aparte a Culqi, Nubefact y Meta, con su fuente.";
 
 export const metadata: Metadata = {
   title: TITULO,
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const PREGUNTAS_PRECIO = [
   "¿Cuánto cuesta Pedily?",
   "¿Qué pago aparte?",
-  "¿Cuánto cuesta el alta y hay permanencia?",
+  "¿Hay que pagar un alta o quedarse un mínimo de meses?",
   "¿Qué es el programa de fundadores?",
   "¿El dinero pasa por Pedily?",
   "¿Puedo vender antes de que Culqi me apruebe?",
@@ -46,7 +46,7 @@ const PREGUNTAS_PRECIO = [
 
 const NO_PAGAS = [
   "Comisión por pedido, ni tú ni tu cliente",
-  "Cargo por irte después de 6 meses",
+  "Cobro de alta ni cargo por irte",
   "Intermediación en tus cobros: el dinero va directo a tu cuenta",
 ];
 
@@ -108,13 +108,12 @@ export default function PreciosPage() {
       <Comparativa />
       <ComparativaCanales />
       <AbreTuTienda />
-      <Alta />
       <Fundadores />
       <CostosAparte />
       <FAQ
         preguntas={PREGUNTAS_PRECIO}
         titulo="Preguntas sobre precios"
-        bajada={`Cuota, alta, permanencia de ${MESES_PERMANENCIA_ALTA_GRATIS} meses, fundadores y dinero, sin letra chica.`}
+        bajada="Cuota, alta y baja, fundadores y dinero, sin letra chica."
       />
       <FinalCTA />
     </>

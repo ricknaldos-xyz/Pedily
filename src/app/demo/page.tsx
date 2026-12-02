@@ -156,7 +156,7 @@ export default function Demo() {
 
       <FinalCTA
         titulo="¿Te gustó? Ahora con tu carta"
-        bajada="Crea tu tienda y te ayudamos a dejarla lista. El alta es gratis si te quedas 6 meses."
+        bajada="Crea tu tienda y te ayudamos a dejarla lista. No hay cobro de alta."
         secundario={{ href: "/precios", texto: "Ver precios" }}
       />
     </>
