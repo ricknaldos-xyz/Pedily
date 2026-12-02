@@ -30,8 +30,9 @@ export function AvisoMedicion() {
   if (!visible) return null;
 
   const responder = (valor: Consentimiento) => {
-    guardarConsentimiento(almacen(), valor);
-    window.dispatchEvent(new CustomEvent(EVENTO_CONSENTIMIENTO, { detail: valor }));
+    // Criterio (e): si la respuesta no se puede guardar, se queda en denegado.
+    const final: Consentimiento = guardarConsentimiento(almacen(), valor) ? valor : "rechazado";
+    window.dispatchEvent(new CustomEvent(EVENTO_CONSENTIMIENTO, { detail: final }));
     setVisible(false);
   };
 
