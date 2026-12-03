@@ -9,7 +9,6 @@ export function Fundadores() {
 
   const beneficios = [
     `Tu precio congelado ${FUNDADORES.mesesPrecioCongelado} meses`,
-    ...(FUNDADORES.altaGratis ? [FUNDADORES.sinPermanencia ? "Alta gratis, sin permanencia" : "Alta gratis"] : []),
     ...(FUNDADORES.acompanamientoDirecto ? ["Te acompaña directamente el equipo en la puesta en marcha"] : []),
   ];
 
@@ -25,7 +24,7 @@ export function Fundadores() {
             A cambio, {FUNDADORES.aCambio}. Son {FUNDADORES.cupos} cupos en total.
           </p>
           <div className="mt-7">
-            <Boton href="/contacto" variante="tinta" tam="lg" flecha>
+            <Boton href="/contacto" variante="tinta" tam="lg" flecha evento="clic_cta" lugar="fundadores">
               Quiero ser fundador
             </Boton>
           </div>

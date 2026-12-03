@@ -3,18 +3,9 @@
  * (FAQPage), que Google exige que coincidan.
  */
 import { EMPRESA, FUNDADORES, RESTAURANTE_ORIGEN } from "./site";
-import {
-  altaProporcional,
-  COMPLEMENTO_MESA,
-  EJEMPLO_ALTA,
-  MESES_PERMANENCIA_ALTA_GRATIS,
-  PLANES,
-  precioComplemento,
-  soles,
-} from "./planes";
+import { COMPLEMENTO_MESA, PLANES, precioComplemento, soles } from "./planes";
 
 const [TIENDA, WHATSAPP, COMPLETO] = PLANES;
-const EJ_FALTAN = MESES_PERMANENCIA_ALTA_GRATIS - EJEMPLO_ALTA.mesesPagados;
 
 export interface Pregunta {
   pregunta: string;
@@ -97,12 +88,14 @@ export const FAQS: Pregunta[] = [
       "Lo que cobra cada proveedor, directo a él: Culqi, 3,44 % + US$ 0,20 por cada venta con tarjeta o Yape; Nubefact, desde S/ 70 al mes por tus boletas y facturas; y, si tienes el asistente, los mensajes de WhatsApp que Meta cobra a tu tarjeta (1.000 mensajes de servicio gratis al mes y luego S/ 0,0998 por mensaje; las campañas, S/ 0,2339 por mensaje). Son sus precios públicos de noviembre de 2026. El equipo del kiosko (pantalla, y PC e impresora si quieres ticket) lo compras tú. Si conectas otras apps o proveedores (Rappi, PedidosYa, Yango, Izipay o tu terminal POS), cada uno te cobra lo suyo, según tu contrato con él.",
   },
   {
-    pregunta: "¿Cuánto cuesta el alta y hay permanencia?",
-    respuesta: `El alta cuesta ${soles(TIENDA.alta)} en los planes ${TIENDA.nombre} y ${WHATSAPP.nombre}, y ${soles(COMPLETO.alta)} en ${COMPLETO.nombre} (incluye dejar configurados el kiosko y la impresora en remoto). Es gratis si te quedas al menos ${MESES_PERMANENCIA_ALTA_GRATIS} meses. Si te vas antes, pagas solo la parte de los meses que faltan, redondeada a sol entero. Ejemplo: ${EJEMPLO_ALTA.plan}, te vas tras ${EJEMPLO_ALTA.mesesPagados} meses → ${soles(EJEMPLO_ALTA.alta)} × ${EJ_FALTAN}/${MESES_PERMANENCIA_ALTA_GRATIS} = ${soles(altaProporcional(EJEMPLO_ALTA.alta, EJEMPLO_ALTA.mesesPagados))}. No hay ningún otro cargo por irte.`,
+    pregunta: "¿Hay que pagar un alta o quedarse un mínimo de meses?",
+    // M9-02 (DF-04 y DF-10, 2-dic-2026): texto fijado por el plan.
+    respuesta:
+      "No hay cobro de alta ni permanencia: pagas mes a mes y te das de baja cuando quieras desde «Mi plan»; la baja impide el siguiente cobro y el mes ya pagado no se devuelve.",
   },
   {
     pregunta: "¿Qué es el programa de fundadores?",
-    respuesta: `Los primeros ${FUNDADORES.cupos} restaurantes entran con alta gratis sin condición de permanencia y con su precio congelado ${FUNDADORES.mesesPrecioCongelado} meses. A cambio, ${FUNDADORES.aCambio}.`,
+    respuesta: `Los primeros ${FUNDADORES.cupos} restaurantes entran con su precio congelado ${FUNDADORES.mesesPrecioCongelado} meses. A cambio, ${FUNDADORES.aCambio}.`,
   },
   {
     pregunta: "¿El dinero pasa por Pedily?",

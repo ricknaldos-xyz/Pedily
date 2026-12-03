@@ -2,18 +2,17 @@ import { Check } from "lucide-react";
 import { Boton } from "@/components/marca/Boton";
 import { WhatsAppGlyph } from "@/components/ui/WhatsAppGlyph";
 import { demoBotLink } from "@/lib/site";
-import { MESES_PERMANENCIA_ALTA_GRATIS } from "@/lib/planes";
 
 const GARANTIAS = [
   "0 % de comisión",
   "Cobras en tu cuenta",
-  `Alta gratis con ${MESES_PERMANENCIA_ALTA_GRATIS} meses`,
+  "Sin cobro de alta",
   "Empresa peruana",
 ];
 
 export function FinalCTA({
   titulo = "Tu próximo pedido puede llegar sin comisión",
-  bajada = "Crea tu tienda hoy. El alta es gratis si te quedas 6 meses y te acompañamos en cada paso.",
+  bajada = "Crea tu tienda hoy. No hay cobro de alta y te acompañamos en cada paso.",
   secundario,
 }: {
   titulo?: string;
@@ -29,7 +28,7 @@ export function FinalCTA({
         <h2 className="font-display text-[2.1rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-white text-balance sm:text-6xl">{titulo}</h2>
         <p className="mx-auto mt-4 max-w-xl text-[1.05rem] text-chicha-100 sm:text-lg">{bajada}</p>
         <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-          <Boton href="/contacto" tam="lg" flecha>
+          <Boton href="/contacto" tam="lg" flecha evento="clic_cta" lugar="cierre">
             Crear mi tienda
           </Boton>
           {secundario ? (
@@ -41,12 +40,15 @@ export function FinalCTA({
               href={bot}
               target="_blank"
               rel="noopener noreferrer"
+              data-evento="abrir_demo"
+              data-demo="bot"
+              data-lugar="cierre"
               className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border-2 border-white/30 px-6 font-semibold text-white hover:border-white"
             >
               <WhatsAppGlyph className="h-5 w-5" /> Probar el asistente
             </a>
           ) : (
-            <Boton href="/demo" variante="borde-claro" tam="lg">
+            <Boton href="/demo" variante="borde-claro" tam="lg" evento="abrir_demo" lugar="cierre">
               Ver la demo
             </Boton>
           )}

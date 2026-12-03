@@ -99,8 +99,9 @@ export const RESTAURANTE_ORIGEN = {
 } as const;
 
 /**
- * Programa de fundadores (decisiones del 15-nov-2026, D-decisiones): 10 cupos,
- * alta gratis SIN condición de permanencia y precio congelado 24 meses. El
+ * Programa de fundadores (decisiones del 15-nov-2026, D-decisiones): 10 cupos
+ * y precio congelado 24 meses. Desde DF-04 (M9-02) nadie paga alta ni tiene un
+ * mínimo de meses, así que eso ya no es una condición de fundador. El
  * dueño puede cambiarlos aquí y la landing se actualiza sola.
  * Sin contador de cupos restantes: solo el total.
  */
@@ -108,8 +109,6 @@ export const FUNDADORES = {
   activo: true,
   cupos: 10,
   mesesPrecioCongelado: 24,
-  altaGratis: true,
-  sinPermanencia: true,
   acompanamientoDirecto: true,
   aCambio: "nos das permiso para contar tu caso",
 } as const;

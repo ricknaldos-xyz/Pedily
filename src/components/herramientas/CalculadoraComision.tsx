@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { registrarUnaVez } from "@/lib/medicion";
 import { CampoNumero, Resultado, Tarjeta } from "./campos";
 import {
   CULQI_FIJO_USD,
@@ -61,6 +62,7 @@ export function CalculadoraComision() {
   });
 
   return (
+    <div className="contents" onChangeCapture={() => registrarUnaVez("usar_calculadora", { herramienta: "calculadora-comision-delivery" })}>
     <Tarjeta>
       <div className="grid gap-4 sm:grid-cols-2">
         <CampoNumero etiqueta="Pedidos por apps al mes" valor={pedidos} onChange={setPedidos} sufijo="pedidos" max={100000} />
@@ -141,5 +143,6 @@ export function CalculadoraComision() {
         />
       </dl>
     </Tarjeta>
+    </div>
   );
 }

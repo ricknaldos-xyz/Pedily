@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { registrarUnaVez } from "@/lib/medicion";
 import { CampoNumero, Resultado, Tarjeta } from "./campos";
 import { soles } from "@/lib/planes";
 import { REQUISITOS_MYPE, TASAS_MYPE_RESTAURANTE } from "@/lib/herramientas";
@@ -34,6 +35,7 @@ export function CalculadoraIgv() {
   const precio2027 = precio * ((1 + y27.tasa / 100) / (1 + y26.tasa / 100));
 
   return (
+    <div className="contents" onChangeCapture={() => registrarUnaVez("usar_calculadora", { herramienta: "calculadora-igv-restaurantes" })}>
     <Tarjeta>
       <div className="grid gap-4 sm:grid-cols-2">
         <CampoNumero
@@ -142,5 +144,6 @@ export function CalculadoraIgv() {
         tus compras (crédito fiscal). No incluye impuesto a la renta.
       </p>
     </Tarjeta>
+    </div>
   );
 }

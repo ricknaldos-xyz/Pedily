@@ -355,3 +355,53 @@ input[type="range"]::-moz-range-thumb {
 :where(.grid) > * {
   min-width: 0;
 }
+
+/* M7-03: al imprimir una página legal solo sale el texto (sin cabecera, pie,
+   aviso de medición ni barra móvil), compacto para que el contrato de una
+   página quepa en una hoja A4. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body > :not(main) {
+    display: none !important;
+  }
+  main section {
+    padding-top: 0 !important;
+    padding-bottom: 0.5rem !important;
+    background: none !important;
+    border: 0 !important;
+  }
+  main h1 {
+    font-size: 1.4rem !important;
+    margin-top: 0.25rem !important;
+  }
+  .legal {
+    font-size: 8.6pt !important;
+  }
+  main section > div {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .legal > * {
+    margin-top: 0 !important;
+    margin-bottom: 0.2rem !important;
+  }
+  .legal ul > li + li {
+    margin-top: 0 !important;
+  }
+  .legal h2 {
+    margin-top: 0.3rem !important;
+    padding-top: 0.15rem !important;
+    font-size: 9.6pt !important;
+  }
+  .legal p[class*="rounded"] {
+    padding: 0.1rem 0.4rem !important;
+    font-size: 8pt !important;
+  }
+  .legal p,
+  .legal li {
+    line-height: 1.32 !important;
+  }
+}

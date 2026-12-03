@@ -1,8 +1,14 @@
 // PENDIENTE DE REVISIÓN LEGAL (plan Pedily, L-08): RUC y domicilio del
 // operador, correos de contacto, plazos de conservación y anexo de encargo de
 // datos esperan los datos del dueño y la revisión de un abogado.
+// M7-03 (2-dic-2026): la fecha sale de src/lib/legal.ts y la sección 5 enlaza
+// el encargo de datos; el resto del texto no cambia (lo revisa M7-04).
+// PENDIENTE DE REVISIÓN LEGAL (M8-04, 2-dic-2026): el párrafo de la cookie de
+// medición de la sección 9 lo revisa la pista 7 dentro de MX-058.
 import { PaginaLegal } from "@/components/pagina/PaginaLegal";
 import { CONTACT_EMAIL, EMPRESA } from "@/lib/site";
+import Link from "next/link";
+import { DOCUMENTOS_LEGALES, textoActualizado } from "@/lib/legal";
 
 export const metadata = {
   title: "Política de privacidad | Pedily",
@@ -19,7 +25,7 @@ function Contacto() {
 
 export default function PrivacidadPage() {
   return (
-    <PaginaLegal titulo="Política de privacidad" actualizado="Última actualización: 15 de noviembre de 2026" ruta="/legal/privacidad">
+    <PaginaLegal titulo="Política de privacidad" actualizado={textoActualizado("privacidad")} ruta={DOCUMENTOS_LEGALES.privacidad.ruta}>
           <p>
             En Pedily nos tomamos en serio la privacidad. Esta política explica
             qué datos recopilamos, cómo los usamos y cómo los protegemos, en
@@ -148,7 +154,8 @@ export default function PrivacidadPage() {
           </ul>
           <p>
             Pedily actúa como encargado del tratamiento de esos datos, siguiendo
-            tus instrucciones.
+            tus instrucciones, según el{" "}
+            <Link href={DOCUMENTOS_LEGALES.encargo.ruta}>encargo de tratamiento de datos</Link>.
           </p>
 
           <h2>6. Cuánto tiempo guardamos los datos</h2>
@@ -197,12 +204,16 @@ export default function PrivacidadPage() {
             Para ejercer estos derechos, escríbenos a través de <Contacto />.
           </p>
 
-          <h2>9. Cookies</h2>
+          <h2 id="cookies">9. Cookies</h2>
           <p>Usamos cookies para:</p>
           <ul>
             <li>Mantener tu sesión iniciada.</li>
             <li>Recordar tus preferencias.</li>
           </ul>
+          <p>
+            Si lo aceptas, usamos una cookie de medición de Google Analytics
+            para contar visitas; puedes negarte sin perder ninguna función.
+          </p>
           <p>
             Puedes desactivar las cookies en tu navegador, pero algunas
             funciones podrían no funcionar bien.

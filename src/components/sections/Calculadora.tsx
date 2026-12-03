@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { Encabezado } from "@/components/ui/Encabezado";
+import { registrarUnaVez } from "@/lib/medicion";
 import {
   CULQI_FIJO_USD,
   CULQI_PORCENTAJE,
@@ -75,7 +76,10 @@ export function Calculadora() {
           bajada="Pon los números de tu restaurante. Los de partida son supuestos, no datos de nadie."
         />
         <div>
-        <div className="rounded-2xl border-2 border-tinta bg-white p-4 shadow-[0_8px_0_0_#24102e] sm:p-6">
+        <div
+          className="rounded-2xl border-2 border-tinta bg-white p-4 shadow-[0_8px_0_0_#24102e] sm:p-6"
+          onChangeCapture={() => registrarUnaVez("usar_calculadora", { herramienta: "portada" })}
+        >
           <div className="grid gap-4 sm:grid-cols-3">
             <Campo etiqueta="Ticket promedio" valor={ticket} onChange={setTicket} min={20} max={200} paso={5} sufijo="S/" />
             <Campo etiqueta="Pedidos al mes" valor={pedidos} onChange={setPedidos} min={10} max={1500} paso={10} sufijo="pedidos" />
@@ -89,7 +93,10 @@ export function Calculadora() {
                 type="button"
                 role="radio"
                 aria-checked={planId === p.id}
-                onClick={() => setPlanId(p.id)}
+                onClick={() => {
+                  setPlanId(p.id);
+                  registrarUnaVez("usar_calculadora", { herramienta: "portada" });
+                }}
                 className={
                   planId === p.id
                     ? "min-h-10 rounded-full border-2 border-tinta bg-aji-500 px-3 text-xs font-semibold text-tinta"

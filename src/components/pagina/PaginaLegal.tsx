@@ -2,7 +2,9 @@ import Link from "next/link";
 import { clsx } from "clsx";
 
 const OTRAS = [
-  { href: "/legal/terminos", texto: "Términos y condiciones" },
+  { href: "/legal/contrato", texto: "Contrato en una página" },
+  { href: "/legal/terminos", texto: "Términos de suscripción" },
+  { href: "/legal/encargo-de-datos", texto: "Encargo de datos" },
   { href: "/legal/privacidad", texto: "Política de privacidad" },
 ];
 
@@ -10,6 +12,10 @@ const OTRAS = [
  * Marco de las páginas legales con el sistema «la comanda». Solo estilo: el
  * texto legal llega como `children` sin tocar (los h2, h3, listas y enlaces se
  * pintan con las variantes de abajo y con `.legal` de globals.css).
+ *
+ * M7-03: todas las páginas legales son borradores hasta que el abogado las
+ * revise (D7-01), así que el rótulo «PENDIENTE DE REVISIÓN LEGAL» se ve
+ * siempre. Se quita solo cuando el abogado firme el texto.
  */
 export function PaginaLegal({
   titulo,
@@ -30,10 +36,14 @@ export function PaginaLegal({
           <h1 className="mt-3 font-display text-[2.3rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-tinta text-balance sm:text-5xl">
             {titulo}
           </h1>
+          <p className="mt-4 rounded-md border-2 border-rocoto-600 bg-white px-3 py-2 text-sm font-semibold text-rocoto-700">
+            PENDIENTE DE REVISIÓN LEGAL. Es un borrador: no se firma ni se cobra con este texto hasta que lo revise un
+            abogado.
+          </p>
           <p className="mt-4 inline-block rounded-md border-2 border-tinta/15 bg-white px-2.5 py-1 font-mono text-xs text-sand-700">
             {actualizado}
           </p>
-          <nav aria-label="Páginas legales" className="mt-6">
+          <nav aria-label="Páginas legales" className="mt-6 print:hidden">
             <ul className="flex flex-wrap gap-2">
               {OTRAS.map((o) => (
                 <li key={o.href}>
@@ -67,5 +77,18 @@ export function PaginaLegal({
         </div>
       </section>
     </>
+  );
+}
+
+/**
+ * Hueco visible de un borrador legal: lo que el Anexo C del plan no trae o
+ * deja entre corchetes. Cada uso lleva al lado un comentario `PENDIENTE A-nn`
+ * (o B-nn para el contador) con la pregunta que lo resuelve.
+ */
+export function Pendiente({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="rounded-md border-2 border-dashed border-rocoto-300 bg-rocoto-50 px-3 py-2 text-sm text-rocoto-700">
+      <strong className="text-rocoto-700">Pendiente de revisión:</strong> {children}
+    </p>
   );
 }

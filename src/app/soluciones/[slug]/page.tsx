@@ -95,10 +95,10 @@ export default async function PaginaSolucion({ params }: { params: Promise<{ slu
             </h1>
             <p className="mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-sand-700 text-pretty sm:text-lg">{s.bajada}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Boton href="/contacto" tam="lg" flecha>
+              <Boton href="/contacto" tam="lg" flecha evento="clic_cta" lugar="soluciones">
                 Crear mi tienda
               </Boton>
-              <Boton href="/demo" variante="borde" tam="lg">
+              <Boton href="/demo" variante="borde" tam="lg" evento="abrir_demo" lugar="soluciones">
                 Ver la demo
               </Boton>
             </div>

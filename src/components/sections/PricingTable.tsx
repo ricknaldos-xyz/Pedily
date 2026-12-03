@@ -7,12 +7,9 @@ import { ArrowRight, Check, Info, Plus } from "lucide-react";
 import { FUNDADORES } from "@/lib/site";
 import { enlaceSolicitud } from "@/lib/solicitud";
 import {
-  altaProporcional,
   COMPLEMENTO_MESA,
   COSTOS_APARTE,
-  EJEMPLO_ALTA,
   MESES_PAGADOS_ANUAL,
-  MESES_PERMANENCIA_ALTA_GRATIS,
   PLANES,
   precioAnual,
   precioComplemento,
@@ -100,9 +97,7 @@ export function PricingTable({ sinTitulo = false, soloPlanes = false, resumenMov
                 <p className="mt-1 text-xs text-sand-700">
                   {anual ? `Pagas ${MESES_PAGADOS_ANUAL} meses y usas 12. IGV incluido.` : "IGV incluido."}
                 </p>
-                <p className="mt-1 font-mono text-[11px] text-humo">
-                  Alta {soles(plan.alta)} · gratis si te quedas {MESES_PERMANENCIA_ALTA_GRATIS} meses
-                </p>
+                <p className="mt-1 font-mono text-[11px] text-humo">Sin cobro de alta</p>
                 <button
                   type="button"
                   aria-expanded={Boolean(abiertos[plan.id])}
@@ -136,6 +131,9 @@ export function PricingTable({ sinTitulo = false, soloPlanes = false, resumenMov
                 </ul>
                 <a
                   href={enlaceSolicitud(plan.id, anual)}
+                  data-evento="clic_cta"
+                  data-lugar="tabla-precios"
+                  data-plan={plan.id}
                   className={clsx(
                     "mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 px-5 text-[0.95rem] font-semibold transition-all",
                     plan.destacado
@@ -152,8 +150,7 @@ export function PricingTable({ sinTitulo = false, soloPlanes = false, resumenMov
 
         {resumenMovil && !soloPlanes && (
           <p className="mx-auto mt-8 max-w-md text-center text-[0.95rem] leading-relaxed text-sand-700 lg:hidden">
-            <strong className="text-tinta">Alta gratis</strong> si te quedas {MESES_PERMANENCIA_ALTA_GRATIS} meses. Lo que
-            pagas aparte a Culqi, Nubefact y Meta, con su fuente:{" "}
+            <strong className="text-tinta">Sin cobro de alta</strong>: pagas mes a mes. Lo que pagas aparte a Culqi, Nubefact y Meta, con su fuente:{" "}
             <a href="/precios#pagas-aparte" className="font-semibold text-chicha-700 underline underline-offset-2">
               ver precios completos
             </a>
@@ -167,20 +164,13 @@ export function PricingTable({ sinTitulo = false, soloPlanes = false, resumenMov
               className="mx-auto mt-10 max-w-3xl scroll-mt-20 text-center text-[0.95rem] leading-relaxed text-sand-700"
             >
               <p>
-                <strong className="text-tinta">Alta gratis</strong> si te quedas {MESES_PERMANENCIA_ALTA_GRATIS} meses.
-                Si te vas antes, pagas solo la parte de los meses que faltan: alta × (meses que faltan ÷{" "}
-                {MESES_PERMANENCIA_ALTA_GRATIS}). Ejemplo: {EJEMPLO_ALTA.plan}, te vas tras {EJEMPLO_ALTA.mesesPagados}{" "}
-                meses → {soles(EJEMPLO_ALTA.alta)} × {MESES_PERMANENCIA_ALTA_GRATIS - EJEMPLO_ALTA.mesesPagados}/
-                {MESES_PERMANENCIA_ALTA_GRATIS} ={" "}
-                <strong className="text-tinta">
-                  {soles(altaProporcional(EJEMPLO_ALTA.alta, EJEMPLO_ALTA.mesesPagados))}
-                </strong>
-                .
+                <strong className="text-tinta">Sin cobro de alta</strong>: pagas mes a mes y te das de baja cuando quieras
+                desde «Mi plan». La baja impide el siguiente cobro y el mes ya pagado no se devuelve.
               </p>
               {FUNDADORES.activo && (
                 <p className="mt-1.5">
-                  <strong className="text-tinta">Fundadores</strong> (los primeros {FUNDADORES.cupos}): alta gratis sin
-                  permanencia y precio congelado {FUNDADORES.mesesPrecioCongelado} meses.
+                  <strong className="text-tinta">Fundadores</strong> (los primeros {FUNDADORES.cupos}): precio congelado{" "}
+                  {FUNDADORES.mesesPrecioCongelado} meses.
                 </p>
               )}
             </div>
